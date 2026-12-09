@@ -1,11 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#8bd3f2">
+    <title>そらの冒険 - 横スクロールアクション</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    ようこそ私のページへ！
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">MINI PLATFORMER</p>
+                <h1>そらの冒険</h1>
+            </div>
+            <div class="hud" aria-live="polite">
+                <span>コイン <strong id="coin-count">0</strong></span>
+                <span id="game-message">旗をめざそう！</span>
+            </div>
+        </header>
+
+        <section class="game-area" aria-label="横スクロールアクションゲーム">
+            <canvas id="game-canvas" width="960" height="540" aria-label="プレイヤーを動かして旗まで進むゲーム"></canvas>
+            <div class="overlay" id="game-overlay" hidden>
+                <div class="overlay-card">
+                    <p class="eyebrow">STAGE CLEAR</p>
+                    <h2>ゴール！</h2>
+                    <p>コインを <strong id="final-coin-count">0</strong> 枚集めたよ。</p>
+                    <button id="restart-button" type="button">もう一度あそぶ</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="game-footer">
+            <p><kbd>←</kbd><kbd>→</kbd> または <kbd>A</kbd><kbd>D</kbd> で移動、<kbd>Space</kbd> / <kbd>↑</kbd> でジャンプ</p>
+            <div class="touch-controls" aria-label="タッチ操作">
+                <button class="control-button" type="button" data-control="left" aria-label="左へ移動">←</button>
+                <button class="control-button jump-button" type="button" data-control="jump" aria-label="ジャンプ">ジャンプ</button>
+                <button class="control-button" type="button" data-control="right" aria-label="右へ移動">→</button>
+            </div>
+        </footer>
+    </main>
 </body>
 </html>

@@ -1,0 +1,246 @@
+
+ {
+    box-sizing: border-box;
+}
+
+:root {
+    color: #20344b;
+    font-family: "Trebuchet MS", "Yu Gothic", Meiryo, sans-serif;
+    font-synthesis: none;
+    background: #e9f8ff;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+button {
+    font: inherit;
+}
+
+.game-shell {
+    width: min(100%, 1000px);
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 14px;
+}
+
+.eyebrow {
+    margin: 0 0 4px;
+    color: #4384a7;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(24px, 5vw, 38px);
+    letter-spacing: 0.04em;
+}
+
+.hud {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 16px;
+    border: 2px solid #d5eaf2;
+    border-radius: 14px;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.hud strong {
+    color: #d78a1d;
+    font-size: 18px;
+}
+
+#game-message {
+    color: #4384a7;
+}
+
+.game-area {
+    position: relative;
+    overflow: hidden;
+    border: 5px solid #fff;
+    border-radius: 18px;
+    background: #8bd3f2;
+    box-shadow: 0 16px 40px rgb(46 101 131 / 16%);
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgb(24 50 69 / 38%);
+}
+
+.overlay[hidden] {
+    display: none;
+}
+
+.overlay-card {
+    width: min(100%, 340px);
+    padding: 28px;
+    border: 3px solid #fff;
+    border-radius: 20px;
+    background: #fffdf6;
+    text-align: center;
+    box-shadow: 0 12px 30px rgb(24 50 69 / 20%);
+}
+
+.overlay-card h2 {
+    margin: 4px 0;
+    font-size: 36px;
+}
+
+.overlay-card p:not(.eyebrow) {
+    margin: 8px 0 20px;
+    color: #617386;
+}
+
+.overlay-card strong {
+    color: #d78a1d;
+}
+
+.overlay-card button {
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: #347fa4;
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.overlay-card button:hover,
+.overlay-card button:focus-visible {
+    background: #236581;
+}
+
+.game-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+    color: #526a7c;
+    font-size: 13px;
+}
+
+.game-footer p {
+    margin: 0;
+}
+
+kbd {
+    display: inline-block;
+    min-width: 24px;
+    margin: 0 2px;
+    padding: 3px 6px;
+    border: 1px solid #d0e2e9;
+    border-radius: 5px;
+    background: #fff;
+    color: #34566b;
+    font: inherit;
+    font-size: 11px;
+    text-align: center;
+    box-shadow: 0 2px 0 #d0e2e9;
+}
+
+.touch-controls {
+    display: none;
+    gap: 8px;
+}
+
+.control-button {
+    min-width: 48px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 12px;
+    background: #fff;
+    color: #34566b;
+    font-size: 20px;
+    font-weight: 900;
+    box-shadow: 0 3px 0 #d0e2e9;
+    touch-action: none;
+    user-select: none;
+}
+
+.jump-button {
+    font-size: 14px;
+}
+
+.control-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #d0e2e9;
+}
+
+@media (max-width: 640px) {
+    body {
+        align-items: start;
+        padding: 18px 12px;
+    }
+
+    .game-header {
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .hud {
+        flex-direction: column;
+        align-items: start;
+        gap: 2px;
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    .hud strong {
+        font-size: 15px;
+    }
+
+    .game-area {
+        border-width: 3px;
+        border-radius: 12px;
+    }
+
+    .game-footer {
+        align-items: start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .touch-controls {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+    }
+}
