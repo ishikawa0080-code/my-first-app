@@ -209,47 +209,60 @@ function respawn() {
 
 function drawBackground() {
     const sky = context.createLinearGradient(0, 0, 0, VIEW_HEIGHT);
-    sky.addColorStop(0, "#83d5f5");
-    sky.addColorStop(1, "#d4f4ff");
+    sky.addColorStop(0, "#09031f");
+    sky.addColorStop(0.58, "#171044");
+    sky.addColorStop(1, "#33206a");
     context.fillStyle = sky;
     context.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
 
     const sunX = 790 - cameraX * 0.05;
-    const sunY = 92;
+    const sunY = 96;
     context.save();
     context.translate(sunX, sunY);
-    context.strokeStyle = "rgba(255, 224, 107, 0.7)";
-    context.lineWidth = 7;
+    context.shadowColor = "#ff63d8";
+    context.shadowBlur = 30;
+    context.strokeStyle = "rgba(255, 99, 216, 0.9)";
+    context.lineWidth = 6;
     context.beginPath();
-    context.arc(0, 0, 49, 0, Math.PI * 2);
+    context.arc(0, 0, 52, 0, Math.PI * 2);
     context.stroke();
-    const sunGlow = context.createRadialGradient(0, 0, 8, 0, 0, 43);
-    sunGlow.addColorStop(0, "#fff9b5");
-    sunGlow.addColorStop(0.55, "#ffe16a");
-    sunGlow.addColorStop(1, "#ffc94d");
+    const sunGlow = context.createRadialGradient(0, 0, 8, 0, 0, 46);
+    sunGlow.addColorStop(0, "#fff7ff");
+    sunGlow.addColorStop(0.38, "#ff90e2");
+    sunGlow.addColorStop(1, "#5e42af");
     context.fillStyle = sunGlow;
     context.beginPath();
-    context.arc(0, 0, 38, 0, Math.PI * 2);
+    context.arc(0, 0, 40, 0, Math.PI * 2);
     context.fill();
     context.restore();
 
-    context.fillStyle = "rgba(255, 255, 255, 0.8)";
-    for (let i = 0; i < 6; i += 1) {
-        const cloudX = ((i * 230 - cameraX * 0.22) % (VIEW_WIDTH + 180) + VIEW_WIDTH + 180) % (VIEW_WIDTH + 180) - 70;
-        const cloudY = 65 + (i % 3) * 55;
-        context.beginPath();
-        context.ellipse(cloudX, cloudY, 38, 15, 0, 0, Math.PI * 2);
-        context.ellipse(cloudX + 28, cloudY - 8, 28, 20, 0, 0, Math.PI * 2);
-        context.ellipse(cloudX + 54, cloudY, 34, 14, 0, 0, Math.PI * 2);
-        context.fill();
+    for (let i = 0; i < 10; i += 1) {
+        const buildingWidth = 74 + (i % 3) * 18;
+        const buildingHeight = 120 + (i * 37) % 150;
+        const buildingX = i * 115 - (cameraX * 0.16 % 115);
+        context.fillStyle = i % 2 ? "#100a32" : "#130c3c";
+        context.fillRect(buildingX, 450 - buildingHeight, buildingWidth, buildingHeight);
+        context.strokeStyle = i % 3 ? "rgba(99, 234, 255, 0.28)" : "rgba(255, 99, 216, 0.35)";
+        context.lineWidth = 1;
+        context.strokeRect(buildingX, 450 - buildingHeight, buildingWidth, buildingHeight);
+        context.fillStyle = i % 2 ? "#ff63d8" : "#63eaff";
+        for (let windowY = 450 - buildingHeight + 20; windowY < 430; windowY += 24) {
+            for (let windowX = buildingX + 12; windowX < buildingX + buildingWidth - 8; windowX += 20) {
+                if ((windowX + windowY + i) % 3 !== 0) context.fillRect(windowX, windowY, 7, 3);
+            }
+        }
     }
 
-    context.fillStyle = "#a9e3cb";
-    for (let i = 0; i < 9; i += 1) {
-        const hillX = i * 180 - (cameraX * 0.12 % 180);
+    context.strokeStyle = "rgba(126, 209, 255, 0.22)";
+    context.lineWidth = 1;
+    const rainOffset = (performance.now() * 0.18) % 28;
+    for (let i = 0; i < 42; i += 1) {
+        const rainX = (i * 29 - cameraX * 0.08 - rainOffset) % (VIEW_WIDTH + 40);
+        const rainY = (i * 53 + rainOffset * 2) % VIEW_HEIGHT;
         context.beginPath();
-        context.ellipse(hillX + 80, 460, 130, 110, 0, Math.PI, Math.PI * 2);
-        context.fill();
+        context.moveTo(rainX, rainY);
+        context.lineTo(rainX - 7, rainY + 16);
+        context.stroke();
     }
 }
 
@@ -258,18 +271,23 @@ function drawWorld() {
     context.translate(-cameraX, 0);
 
     for (const platform of platforms) {
-        context.fillStyle = "#8cce76";
+        context.shadowColor = "#63eaff";
+        context.shadowBlur = 12;
+        context.fillStyle = "#63eaff";
         context.fillRect(platform.x, platform.y, platform.width, 12);
-        context.fillStyle = "#bc8757";
+        context.shadowBlur = 0;
+        context.fillStyle = "#17113d";
         context.fillRect(platform.x, platform.y + 12, platform.width, platform.height - 12);
-        context.fillStyle = "rgba(255, 255, 255, 0.16)";
+        context.fillStyle = "rgba(255, 99, 216, 0.22)";
         for (let x = platform.x + 14; x < platform.x + platform.width; x += 38) {
             context.fillRect(x, platform.y + 26, 4, 4);
         }
     }
 
     for (const hazard of hazards) {
-        context.fillStyle = "#ef665e";
+        context.shadowColor = "#ff3c72";
+        context.shadowBlur = 12;
+        context.fillStyle = "#ff3c72";
         for (let x = hazard.x; x < hazard.x + hazard.width; x += 14) {
             context.beginPath();
             context.moveTo(x, hazard.y + hazard.height);
@@ -278,19 +296,26 @@ function drawWorld() {
             context.closePath();
             context.fill();
         }
+        context.shadowBlur = 0;
     }
 
     for (const coin of coins) {
         if (coin.collected) continue;
-        context.fillStyle = "#ffd45c";
+        context.save();
+        context.translate(coin.x, coin.y);
+        context.rotate(performance.now() * 0.004);
+        context.shadowColor = "#ffe45d";
+        context.shadowBlur = 16;
+        context.fillStyle = "#ffe45d";
         context.beginPath();
-        context.arc(coin.x, coin.y, 11, 0, Math.PI * 2);
+        context.arc(0, 0, 11, 0, Math.PI * 2);
         context.fill();
-        context.strokeStyle = "#e7a82c";
+        context.strokeStyle = "#ff63d8";
         context.lineWidth = 3;
         context.stroke();
-        context.fillStyle = "#fff4bd";
-        context.fillRect(coin.x - 2, coin.y - 6, 3, 8);
+        context.fillStyle = "#fff9bd";
+        context.fillRect(-2, -6, 3, 8);
+        context.restore();
     }
 
     drawGoal();
@@ -299,9 +324,11 @@ function drawWorld() {
 }
 
 function drawGoal() {
-    context.fillStyle = "#604d3b";
+    context.shadowColor = "#63eaff";
+    context.shadowBlur = 14;
+    context.fillStyle = "#31406f";
     context.fillRect(2590, 315, 8, 135);
-    context.fillStyle = "#ff785e";
+    context.fillStyle = "#ff63d8";
     context.beginPath();
     context.moveTo(2598, 318);
     context.lineTo(2650, 336);
@@ -311,6 +338,7 @@ function drawGoal() {
     context.fillStyle = "#fff";
     context.font = "bold 15px sans-serif";
     context.fillText("GOAL", 2603, 341);
+    context.shadowBlur = 0;
 }
 
 function drawPlayer() {

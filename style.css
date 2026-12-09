@@ -1,13 +1,12 @@
-
- {
+* {
     box-sizing: border-box;
 }
 
 :root {
-    color: #20344b;
+    color: #d8efff;
     font-family: "Trebuchet MS", "Yu Gothic", Meiryo, sans-serif;
     font-synthesis: none;
-    background: #e9f8ff;
+    background: #09051d;
 }
 
 body {
@@ -17,6 +16,10 @@ body {
     display: grid;
     place-items: center;
     padding: 24px;
+    background:
+        radial-gradient(circle at 20% 20%, rgb(57 15 112 / 55%), transparent 32rem),
+        radial-gradient(circle at 80% 70%, rgb(0 194 255 / 18%), transparent 28rem),
+        #09051d;
 }
 
 button {
@@ -37,7 +40,7 @@ button {
 
 .eyebrow {
     margin: 0 0 4px;
-    color: #4384a7;
+    color: #63eaff;
     font-size: 11px;
     font-weight: 900;
     letter-spacing: 0.18em;
@@ -45,8 +48,10 @@ button {
 
 h1 {
     margin: 0;
+    color: #f6efff;
     font-size: clamp(24px, 5vw, 38px);
     letter-spacing: 0.04em;
+    text-shadow: 0 0 12px rgb(255 63 205 / 70%), 0 0 28px rgb(77 215 255 / 35%);
 }
 
 .hud {
@@ -54,29 +59,30 @@ h1 {
     align-items: center;
     gap: 18px;
     padding: 10px 16px;
-    border: 2px solid #d5eaf2;
+    border: 1px solid rgb(99 234 255 / 55%);
     border-radius: 14px;
-    background: #fff;
+    background: rgb(12 8 38 / 92%);
+    box-shadow: 0 0 18px rgb(99 234 255 / 12%);
     font-size: 14px;
     font-weight: 700;
 }
 
 .hud strong {
-    color: #d78a1d;
+    color: #ffe45d;
     font-size: 18px;
 }
 
 #game-message {
-    color: #4384a7;
+    color: #ff63d8;
 }
 
 .game-area {
     position: relative;
     overflow: hidden;
-    border: 5px solid #fff;
+    border: 2px solid #63eaff;
     border-radius: 18px;
-    background: #8bd3f2;
-    box-shadow: 0 16px 40px rgb(46 101 131 / 16%);
+    background: #10062d;
+    box-shadow: 0 0 20px rgb(54 222 255 / 24%), 0 16px 50px rgb(255 45 206 / 18%);
 }
 
 canvas {
@@ -92,7 +98,7 @@ canvas {
     display: grid;
     place-items: center;
     padding: 20px;
-    background: rgb(24 50 69 / 38%);
+    background: rgb(4 2 18 / 72%);
 }
 
 .overlay[hidden] {
@@ -102,40 +108,43 @@ canvas {
 .overlay-card {
     width: min(100%, 340px);
     padding: 28px;
-    border: 3px solid #fff;
+    border: 2px solid #ff63d8;
     border-radius: 20px;
-    background: #fffdf6;
+    background: rgb(13 8 42 / 96%);
     text-align: center;
-    box-shadow: 0 12px 30px rgb(24 50 69 / 20%);
+    box-shadow: 0 0 28px rgb(255 63 205 / 28%);
 }
 
 .overlay-card h2 {
     margin: 4px 0;
+    color: #63eaff;
     font-size: 36px;
+    text-shadow: 0 0 12px rgb(99 234 255 / 65%);
 }
 
 .overlay-card p:not(.eyebrow) {
     margin: 8px 0 20px;
-    color: #617386;
+    color: #b9cae8;
 }
 
 .overlay-card strong {
-    color: #d78a1d;
+    color: #ffe45d;
 }
 
 .overlay-card button {
     padding: 12px 20px;
-    border: 0;
+    border: 1px solid #63eaff;
     border-radius: 999px;
-    background: #347fa4;
+    background: linear-gradient(135deg, #ed46b7, #4c9cff);
     color: #fff;
     font-weight: 800;
     cursor: pointer;
+    box-shadow: 0 0 18px rgb(99 234 255 / 35%);
 }
 
 .overlay-card button:hover,
 .overlay-card button:focus-visible {
-    background: #236581;
+    background: linear-gradient(135deg, #ff63d8, #63eaff);
 }
 
 .game-footer {
@@ -144,7 +153,7 @@ canvas {
     align-items: center;
     gap: 16px;
     margin-top: 12px;
-    color: #526a7c;
+    color: #92aac9;
     font-size: 13px;
 }
 
@@ -157,14 +166,14 @@ kbd {
     min-width: 24px;
     margin: 0 2px;
     padding: 3px 6px;
-    border: 1px solid #d0e2e9;
+    border: 1px solid #6b73a8;
     border-radius: 5px;
-    background: #fff;
-    color: #34566b;
+    background: #151039;
+    color: #63eaff;
     font: inherit;
     font-size: 11px;
     text-align: center;
-    box-shadow: 0 2px 0 #d0e2e9;
+    box-shadow: 0 2px 0 #312758;
 }
 
 .touch-controls {
@@ -176,13 +185,13 @@ kbd {
     min-width: 48px;
     min-height: 44px;
     padding: 8px 12px;
-    border: 0;
+    border: 1px solid rgb(99 234 255 / 45%);
     border-radius: 12px;
-    background: #fff;
-    color: #34566b;
+    background: #151039;
+    color: #63eaff;
     font-size: 20px;
     font-weight: 900;
-    box-shadow: 0 3px 0 #d0e2e9;
+    box-shadow: 0 3px 0 #312758, 0 0 12px rgb(99 234 255 / 15%);
     touch-action: none;
     user-select: none;
 }
@@ -193,7 +202,7 @@ kbd {
 
 .control-button:active {
     transform: translateY(2px);
-    box-shadow: 0 1px 0 #d0e2e9;
+    box-shadow: 0 1px 0 #312758;
 }
 
 @media (max-width: 640px) {
@@ -220,7 +229,6 @@ kbd {
     }
 
     .game-area {
-        border-width: 3px;
         border-radius: 12px;
     }
 
